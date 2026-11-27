@@ -11,8 +11,9 @@ jobs:
           java-version: '17'
       - name: Build
         run: |
-          ls -la
-          unzip -o "$(ls *.zip | head -1)"
+          Z=$(ls -1 *-v*.zip 2>/dev/null | sort -V | tail -1); [ -z "$Z" ] && Z=$(ls -1 *.zip | head -1)
+          echo "Using: $Z"
+          unzip -o "$Z"
           cd ClinicBookings
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
